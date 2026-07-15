@@ -1,0 +1,304 @@
+{
+    "info": {
+        "name": "NVD API Testing Collection",
+        "_postman_id": "nvd-api-testing",
+        "description": "Standalone NVD API testing collection",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://services.nvd.nist.gov/rest/json"
+        },
+        {
+            "key": "apiKey",
+            "value": "YOUR_NVD_API_KEY"
+        }
+    ],
+    "item": [
+        {
+            "name": "Health Test - Recent CVEs",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?resultsPerPage=5",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "resultsPerPage",
+                            "value": "5"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Search CVE By Keyword - lodash",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?keywordSearch=lodash",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "keywordSearch",
+                            "value": "lodash"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Search CVE By Keyword - react",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?keywordSearch=react",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "keywordSearch",
+                            "value": "react"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Search CVE By Keyword - axios",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?keywordSearch=axios",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "keywordSearch",
+                            "value": "axios"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Specific CVE",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?cveId=CVE-2021-23337",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "cveId",
+                            "value": "CVE-2021-23337"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Critical Vulnerabilities",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?cvssV3Severity=CRITICAL",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "cvssV3Severity",
+                            "value": "CRITICAL"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "High Severity Vulnerabilities",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?cvssV3Severity=HIGH",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "cvssV3Severity",
+                            "value": "HIGH"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Medium Severity Vulnerabilities",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?cvssV3Severity=MEDIUM",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "cvssV3Severity",
+                            "value": "MEDIUM"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Recent Modified CVEs",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?lastModStartDate=2025-01-01T00:00:00.000&lastModEndDate=2025-12-31T23:59:59.999",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "lastModStartDate",
+                            "value": "2025-01-01T00:00:00.000"
+                        },
+                        {
+                            "key": "lastModEndDate",
+                            "value": "2025-12-31T23:59:59.999"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "List CPE Products",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cpes/2.0?resultsPerPage=10",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cpes",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "resultsPerPage",
+                            "value": "10"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}

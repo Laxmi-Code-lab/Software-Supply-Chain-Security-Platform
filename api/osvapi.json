@@ -1,0 +1,157 @@
+{
+    "info": {
+        "name": "OSV.dev API Testing Collection",
+        "_postman_id": "osv-api-testing",
+        "description": "OSV.dev vulnerability API collection for VulnSight",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://api.osv.dev/v1"
+        }
+    ],
+    "item": [
+        {
+            "name": "Query npm Package Version - lodash",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"package\": {\n    \"name\": \"lodash\",\n    \"ecosystem\": \"npm\"\n  },\n  \"version\": \"4.17.20\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/query",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "query"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Query npm Package Version - axios",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"package\": {\n    \"name\": \"axios\",\n    \"ecosystem\": \"npm\"\n  },\n  \"version\": \"1.6.7\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/query",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "query"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Query PyPI Package",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"package\": {\n    \"name\": \"django\",\n    \"ecosystem\": \"PyPI\"\n  },\n  \"version\": \"4.2.0\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/query",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "query"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Query Maven Package",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"package\": {\n    \"name\": \"log4j-core\",\n    \"ecosystem\": \"Maven\"\n  },\n  \"version\": \"2.14.1\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/query",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "query"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Batch Query Multiple Packages",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"queries\": [\n    {\n      \"package\": {\n        \"name\": \"lodash\",\n        \"ecosystem\": \"npm\"\n      },\n      \"version\": \"4.17.20\"\n    },\n    {\n      \"package\": {\n        \"name\": \"axios\",\n        \"ecosystem\": \"npm\"\n      },\n      \"version\": \"1.6.7\"\n    },\n    {\n      \"package\": {\n        \"name\": \"react\",\n        \"ecosystem\": \"npm\"\n      },\n      \"version\": \"18.2.0\"\n    }\n  ]\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/querybatch",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "querybatch"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Vulnerability Details by ID",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{baseUrl}}/vulns/GHSA-35jh-r3h4-6jhm",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "vulns",
+                        "GHSA-35jh-r3h4-6jhm"
+                    ]
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,186 @@
+{
+    "info": {
+        "name": "VulnSight NVD API Collection",
+        "_postman_id": "vulnsight-nvd-api",
+        "description": "NVD API collection used by VulnSight for vulnerability scanning and CVE enrichment.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://services.nvd.nist.gov/rest/json"
+        },
+        {
+            "key": "apiKey",
+            "value": "YOUR_NVD_API_KEY"
+        }
+    ],
+    "item": [
+        {
+            "name": "Get CVE By Keyword",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?keywordSearch=lodash",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "keywordSearch",
+                            "value": "lodash"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get CVE By CVE ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?cveId=CVE-2021-23337",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "cveId",
+                            "value": "CVE-2021-23337"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Critical CVEs",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?cvssV3Severity=CRITICAL",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "cvssV3Severity",
+                            "value": "CRITICAL"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get High Severity CVEs",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?cvssV3Severity=HIGH",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "cvssV3Severity",
+                            "value": "HIGH"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get CVEs Modified Recently",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cves/2.0?lastModStartDate=2025-01-01T00:00:00.000&lastModEndDate=2025-12-31T23:59:59.999",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cves",
+                        "2.0"
+                    ],
+                    "query": [
+                        {
+                            "key": "lastModStartDate",
+                            "value": "2025-01-01T00:00:00.000"
+                        },
+                        {
+                            "key": "lastModEndDate",
+                            "value": "2025-12-31T23:59:59.999"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get CPE Information",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "apiKey",
+                        "value": "{{apiKey}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/cpes/2.0",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "cpes",
+                        "2.0"
+                    ]
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,42 @@
+{
+"name": "vulnerable-demo-app",
+"version": "1.0.0",
+"private": true,
+"description": "Demo project intentionally containing vulnerable dependencies for scanner testing",
+"license": "MIT",
+"engines": {
+"node": ">=16.0.0"
+},
+"scripts": {
+"start": "node server.js",
+"test": "jest",
+"lint": "eslint ."
+},
+"dependencies": {
+"axios": "0.21.0",
+"body-parser": "1.19.0",
+"cookie-parser": "1.4.4",
+"express": "4.16.0",
+"handlebars": "4.0.11",
+"hoek": "4.2.0",
+"jsonwebtoken": "8.5.0",
+"lodash": "4.17.11",
+"minimist": "0.0.8",
+"moment": "2.19.0",
+"mongoose": "5.7.5",
+"node-fetch": "2.6.0",
+"qs": "6.5.2",
+"serialize-javascript": "2.1.1",
+"tar": "4.4.1",
+"validator": "10.11.0",
+"ws": "7.2.0",
+"yargs-parser": "13.1.1"
+},
+"devDependencies": {
+"@babel/core": "7.8.0",
+"eslint": "6.8.0",
+"jest": "24.9.0",
+"mocha": "6.2.2",
+"webpack": "4.44.0"
+}
+}
